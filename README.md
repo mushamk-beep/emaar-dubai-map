@@ -16,5 +16,5 @@ This is an independent broker view. It is not an Emaar publication.
   - Dubai hills sunset: Emirateshills777, CC BY-SA 4.0
   - Greens Dubai: Renjith Patteril Mathew, CC BY-SA 4.0
 - Driving routes and road distances: OSRM, using OpenStreetMap data. Drive times are estimates from the road distance, not live traffic.
-- Schools and hospitals: OpenStreetMap.
+- Schools, hospitals and metro lines (Red, Green and the Blue Line under construction): OpenStreetMap. The Gold Line route is approximate.
 - Community markers and community types are approximate.
