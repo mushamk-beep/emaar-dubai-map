@@ -127,6 +127,7 @@ h1{font:700 19px/1.15 var(--display);margin:0;text-wrap:balance;letter-spacing:-
 .rank .bar{grid-column:1/-1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
 .rank .bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--c);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .back{border:0;background:transparent;padding:0;color:var(--ui);font-weight:700;font-size:13px;margin-bottom:10px}
+.hdr{display:flex;justify-content:space-between;gap:10px}
 h2{font:700 18px/1.2 var(--display);margin:0;text-wrap:balance}
 .kick{color:var(--muted);margin:4px 0 14px;font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -196,10 +197,12 @@ th.r,td.r{text-align:right;white-space:nowrap}
 #pop .dl{margin:5px 0 0;font-size:13px}#pop .dl b{font:700 15px var(--display);color:var(--del)}
 #pop .cred{font-size:10.5px;line-height:1.3;color:var(--muted);margin:6px 0 0}
 #pop a{color:var(--ui);font-weight:600}
+#pop.min{width:auto;border-radius:99px;border:2px solid var(--c)}
+#pop .mini{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:7px 12px;font-size:12.5px;white-space:nowrap}#pop .mini b{font-weight:700}#pop .mini span{color:var(--c);font-weight:700}
 #pop .x{position:absolute;top:7px;right:7px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(5,8,30,.6);color:#fff;font-size:16px;line-height:1}
 #lb{position:absolute;inset:0;z-index:9;background:rgba(5,8,30,.88);display:grid;place-items:center;cursor:zoom-out;border:0;padding:0;width:100%}
 #lb img{max-width:92%;max-height:86%;border-radius:14px;box-shadow:0 20px 80px #000}
-@media (max-width:820px){#pop{width:240px}}
+@media (max-width:820px){#pop{width:240px}#pop.min{width:auto}}
 </style>
 <div class="panel" id="pop" hidden></div>
 <button id="lb" hidden aria-label="Close photo"><img alt=""></button>
@@ -293,7 +296,7 @@ function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clie
   PANELS=['#left','#side','.tools'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:s==='#side'&&!m?H:r.height}});home.x=(x0+x1)/2;home.y=(y0+y1)/2;home.rot=0;home.tilt=.8;home.zoom=Math.min((W-pl-pr-(m?60:210))/(x1-x0),(H-pt-pb-(m?70:120))/((y1-y0)*Math.cos(.8)))}
 function flyTo(t,ms=1100){if(still){Object.assign(cam,t);return}fly={a:{...cam},b:{...cam,...t},t0:performance.now(),ms}}
 function fitRoute(k){const c=byId[st.sel];if(!c)return;const r=routes(c.id)[k];if(r.near)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of r.p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
-  const m=W<=820,fw=W-(m?40:760),fh=H-(m?H*.42+160:220),z=Math.min(home.zoom*2.3,fw/Math.max(.5,x1-x0),fh/(Math.max(.5,y1-y0)*Math.cos(cam.tilt)));pop.hidden=true;flyTo({x:(x0+x1)/2,y:(y0+y1)/2,zoom:Math.max(home.zoom*.7,z),rot:0})}
+  const m=W<=820,fw=W-(m?40:760),fh=H-(m?H*.42+160:220),z=Math.min(home.zoom*2.3,fw/Math.max(.5,x1-x0),fh/(Math.max(.5,y1-y0)*Math.cos(cam.tilt)));st.popMin=true;renderPop();flyTo({x:(x0+x1)/2,y:(y0+y1)/2,zoom:Math.max(home.zoom*.7,z),rot:0})}
 function focus(c){const z=Math.min(40,Math.max(home.zoom*2.3,cam.zoom>home.zoom*3?cam.zoom:0));flyTo({x:c.x,y:c.y-12/z,zoom:z})}
 
 /* ---------- drawing ---------- */
@@ -406,16 +409,16 @@ function totals(){}
 function renderSide(){const c=st.sel&&byId[st.sel];if(!c){
     side.innerHTML=[['V','Villa communities'],['B','Apartment communities'],['M','Mixed communities']].filter(g=>st.kind==='All'||st.kind===g[0]).map(g=>{const l=C.filter(x=>x.kind===g[0]&&(!st.only||x.id===st.only)).sort((a,b)=>b.del-a.del||a.name.localeCompare(b.name));
       if(!l.length)return'';return`<p class="eyebrow grp"><i class="dot ${g[0]}"></i>${g[1]}<span>Delivered</span></p><ol class="rank">${l.map(x=>`<li><button data-id="${x.id}"><span class="nm">${x.name}</span><span class="v num">${x.del?fmt(x.del):"&ndash;"}</span></button></li>`).join('')}</ol>`}).join('');return}
-  side.innerHTML=`<button class="back" id="back">&larr; All communities</button><h2>${c.name}</h2><p class="kick"><span class="tag ${c.kind}" style="margin:0 6px 0 0">${KLONG[c.kind]}</span>${c.kick}</p>
+  side.innerHTML=`<div class="hdr"><button class="back" id="back">&larr; All communities</button><button class="back" id="smin" aria-expanded="${!st.sideMin}">${st.sideMin?'Show details &#9662;':'Hide details &#9652;'}</button></div><h2>${c.name}</h2>`+(st.sideMin?'':`<p class="kick"><span class="tag ${c.kind}" style="margin:0 6px 0 0">${KLONG[c.kind]}</span>${c.kick}</p>
   <div class="tile big" style="--c:var(--del)"><b class="num">${fmt(c.del)}</b><span>${c.del?'homes delivered':'No homes delivered yet'}${c.ytd?`<br>${fmt(c.ytd)} of these in 2026, to 30 Sep`:''}</span></div>
   ${Object.keys(DEST).some(k=>st.show[k])?'<p class="eyebrow sec">Drive times</p>':''}<ul class="rts">${Object.keys(DEST).filter(k=>st.show[k]).map(k=>{const r=routes(c.id)[k],d=DEST[k];return`<li><button data-rt="${k}" style="--c:var(--${d.c})"><i></i><span class="nm">${d.n}<small>${r.near?'Inside or next to the community':r.km.toFixed(r.km<10?1:0)+' km by road'}</small></span><span class="tm">${r.near?'&ndash;':`<b class="num">${r.min}</b> min<small>up to ${r.peak} in traffic</small>`}</span></button></li>`}).join('')}</ul>
   ${[['s','Nearest schools','r4'],['h','Nearest hospitals and clinics','hosp']].filter(g=>st.show[g[0]]).map(g=>{const l=GEO.CP[c.id][g[0]].map(i=>POI[i]).map(p=>({p,d:kmTo(c,p)})).sort((a,b)=>a.d-b.d);return`<p class="eyebrow sec">${g[1]}</p>${l.length?`<ul class="pois" style="--c:var(--${g[2]})">${l.map(x=>`<li><i class="${g[0]}"></i><span>${x.p.n}</span><b class="num">${x.d<10?x.d.toFixed(1):Math.round(x.d)} km</b></li>`).join('')}</ul>`:'<p class="empty">None found on the map data.</p>'}`}).join('')}
   ${SOON[c.id]?`<p class="eyebrow sec">Coming soon</p><p class="soon"><b>Planned</b>${SOON[c.id]}</p>`:''}
-  <p class="fine">Drive times are estimates from the road distance. Distances to schools and hospitals are straight lines.</p>`;
+  <p class="fine">Drive times are estimates from the road distance. Distances to schools and hospitals are straight lines.</p>`);
   side.parentElement.scrollTop=0;side.scrollTop=0}
 function select(id,move=true){st.sel=id;renderSide();renderPop();if(id&&move)focus(byId[id])}
 side.addEventListener('mouseover',e=>{const b=e.target.closest('button[data-rt]');st.rh=b?b.dataset.rt:null});side.addEventListener('mouseleave',()=>st.rh=null);
-side.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopTour();if(b.dataset.rt){fitRoute(b.dataset.rt);return}if(b.dataset.tab){st.tab=b.dataset.tab;renderSide()}else if(b.dataset.id)select(b.dataset.id);else if(b.id==='back'){st.only=null;pick.value='';select(null);flyTo(home)}});
+side.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopTour();if(b.dataset.rt){fitRoute(b.dataset.rt);return}if(b.dataset.tab){st.tab=b.dataset.tab;renderSide()}else if(b.dataset.id)select(b.dataset.id);else if(b.id==='smin'){st.sideMin=!st.sideMin;renderSide()}else if(b.id==='back'){st.only=null;pick.value='';select(null);flyTo(home)}});
 const KN={All:C.length,V:0,B:0,M:0};C.forEach(c=>KN[c.kind]++);
 {const el=$('#f-kind'),o=[['All','All communities','ui'],['V','Villa communities','villa'],['B','Apartments','apt'],['M','Mixed communities','mix']];
  el.innerHTML=o.map(x=>`<button class="chip" data-v="${x[0]}" aria-pressed="${st.kind===x[0]}" style="--c:var(--${x[2]})"><i></i>${matchMedia('(max-width:820px)').matches?x[1].split(' ')[0]:x[1]}<b>${KN[x[0]]}</b></button>`).join('');
@@ -427,11 +430,12 @@ $('#opts').addEventListener('change',e=>{const k=e.target.dataset.o;if(!k)return
 /* ---------- photo pop-up ---------- */
 const PH={downtown:['Souk Al-Bahar, Dubai.jpg','Souk Al Bahar, Downtown Dubai','Essam2K6',2023,'CC BY-SA 4.0'],bbay:['Dubai Business Bay 2017.jpg','Dubai Canal at Business Bay','Sergei Gussev',2017,'CC BY 2.0'],marina:['Dubai skyline marina.jpg','Dubai Marina','Wkjekf',2024,'CC BY 4.0'],creek:['Dubai Creek Harbour Sign, Dubai.jpg','Dubai Creek Harbour','Essam2K6',2023,'CC BY-SA 4.0'],hills:['Dubai hills sunset.jpg','Dubai Hills','Emirateshills777',2022,'CC BY-SA 4.0'],emliving:['Greens Dubai.jpg','The Greens, Emirates Living','Renjith Patteril Mathew',2022,'CC BY-SA 4.0']};
 const pop=$('#pop'),lb=$('#lb'),KV={V:'villa',B:'apt',M:'mix'};
-function renderPop(){const c=st.sel&&byId[st.sel];if(!c){pop.hidden=true;return}const p=PH[c.id];pop.style.setProperty('--c',`var(--${KV[c.kind]})`);
-  pop.innerHTML=(p?`<img src="ph_${c.id}.webp" alt="${p[1]}">`:`<div class="nophoto">No free photo of this community yet</div>`)+`<button class="x" aria-label="Close">&times;</button><div class="popb"><h3>${c.name}</h3><p class="ty">${KLONG[c.kind]}</p><p class="dl"><b class="num">${c.del?fmt(c.del):"No"}</b> homes delivered${c.del?"":" yet"}</p>`+
+function renderPop(){const c=st.sel&&byId[st.sel];if(!c){pop.hidden=true;return}const p=PH[c.id];pop.style.setProperty('--c',`var(--${KV[c.kind]})`);pop.classList.toggle('min',!!st.popMin);
+  if(st.popMin){pop.innerHTML=`<button class="mini" aria-label="Show photo and details"><b>${c.name}</b><span>Show &#9652;</span></button>`;pop.hidden=false;return}
+  pop.innerHTML=(p?`<img src="ph_${c.id}.webp" alt="${p[1]}">`:`<div class="nophoto">No free photo of this community yet</div>`)+`<button class="x" aria-label="Minimise">&minus;</button><div class="popb"><h3>${c.name}</h3><p class="ty">${KLONG[c.kind]}</p><p class="dl"><b class="num">${c.del?fmt(c.del):"No"}</b> homes delivered${c.del?"":" yet"}</p>`+
   (p?`<p class="cred">${p[1]}, ${p[3]}. Photo: ${p[2]}, ${p[4]}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`:`<p class="cred"><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('Emaar '+c.name+' Dubai')}" target="_blank" rel="noopener">See photos on the web</a></p>`)+`</div>`;
   pop.hidden=false;pop.style.animation='none';pop.offsetWidth;pop.style.animation=''}
-pop.addEventListener('click',e=>{if(e.target.closest('.x'))pop.hidden=true;else if(e.target.tagName==='IMG'){lb.firstChild.src=e.target.src;lb.hidden=false}});
+pop.addEventListener('click',e=>{if(e.target.closest('.x')){st.popMin=true;renderPop()}else if(e.target.closest('.mini')){st.popMin=false;renderPop()}else if(e.target.tagName==='IMG'){lb.firstChild.src=e.target.src;lb.hidden=false}});
 lb.onclick=()=>lb.hidden=true;
 function placePop(){const c=st.sel&&byId[st.sel];if(!c||pop.hidden||c.hx==null)return null;const w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.max(8,Math.min(W-w-8,c.hx-w/2)),y=c.hy-c.R-h-12;if(y<8)y=Math.min(H-h-8,c.sy+16);pop.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;return{x,y,w,h}}
 
