@@ -1,2 +1,18 @@
-# emaar-dubai-map
-Interactive map of Emaar communities in Dubai. Independent broker view.
+# Emaar communities in Dubai
+
+Interactive map of Emaar communities on a real street map of Dubai. Each pin shows the community, its type (villas, apartments or mixed) and the number of homes delivered.
+
+This is an independent broker view. It is not an Emaar publication.
+
+## Sources and credits
+
+- Homes delivered: Emaar Development investor presentation, 30 September 2026.
+- Map data: (c) OpenStreetMap contributors (ODbL). Map tiles: (c) Thunderforest.
+- Photos from Wikimedia Commons:
+  - Souk Al-Bahar, Dubai: Essam2K6, CC BY-SA 4.0
+  - Dubai Creek Harbour Sign, Dubai: Essam2K6, CC BY-SA 4.0
+  - Dubai skyline marina: Wkjekf, CC BY 4.0
+  - Dubai Business Bay 2017: Sergei Gussev, CC BY 2.0
+  - Dubai hills sunset: Emirateshills777, CC BY-SA 4.0
+  - Greens Dubai: Renjith Patteril Mathew, CC BY-SA 4.0
+- Community markers and community types are approximate.
