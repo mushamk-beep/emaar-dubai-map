@@ -1,6 +1,6 @@
 # Emaar communities in Dubai
 
-Interactive map of Emaar communities on a real street map of Dubai. Each pin shows the community, its type (villas, apartments or mixed) and the number of homes delivered.
+Interactive map of Emaar communities on a real street map of Dubai. Each pin shows the community, its type (villas, apartments or mixed), the number of homes delivered, driving routes to four key destinations, and the nearest schools and hospitals.
 
 This is an independent broker view. It is not an Emaar publication.
 
@@ -15,4 +15,6 @@ This is an independent broker view. It is not an Emaar publication.
   - Dubai Business Bay 2017: Sergei Gussev, CC BY 2.0
   - Dubai hills sunset: Emirateshills777, CC BY-SA 4.0
   - Greens Dubai: Renjith Patteril Mathew, CC BY-SA 4.0
+- Driving routes and road distances: OSRM, using OpenStreetMap data. Drive times are estimates from the road distance, not live traffic.
+- Schools and hospitals: OpenStreetMap.
 - Community markers and community types are approximate.
