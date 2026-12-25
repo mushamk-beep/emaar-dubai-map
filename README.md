@@ -7,6 +7,7 @@ This is an independent broker view. It is not a publication of any developer sho
 ## Sources and credits
 
 - Emaar homes delivered: Emaar Development investor presentation, 30 September 2026.
+- Single DAMAC buildings: Propsearch, The Skyscraper Center, MyBayut and DAMAC, linked on each building page.
 - Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
 - Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:
