@@ -7,7 +7,7 @@ This is an independent broker view. It is not an Emaar publication.
 ## Sources and credits
 
 - Homes delivered: Emaar Development investor presentation, 30 September 2026.
-- Map data: (c) OpenStreetMap contributors (ODbL). Map tiles: (c) Thunderforest.
+- Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:
   - Souk Al-Bahar, Dubai: Essam2K6, CC BY-SA 4.0
   - Dubai Creek Harbour Sign, Dubai: Essam2K6, CC BY-SA 4.0
