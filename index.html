@@ -222,29 +222,29 @@ th.r,td.r{text-align:right;white-space:nowrap}
 
 <script>
 const ROWS={};
-// [id,name,lat,lon,delivered,delivered 2026 to 30 Sep,under construction,% sold,footprint km,label side,kicker]
+// [id,name,lat,lon,delivered,delivered 2026 to 30 Sep,footprint km,label side,kicker]
 const C=[
-["downtown","Downtown Dubai",25.196,55.275,21746,0,1132,100,1.3,1,"City centre around Burj Khalifa","B"],
-["bbay","Business Bay",25.184,55.264,0,0,688,23,0.9,-1,"Avarra by Palace","B"],
-["zabeel","Zabeel",25.2255,55.2935,0,0,1748,99,0.8,1,"Address Residences Zabeel","B"],
-["rashid","Rashid Yachts & Marina",25.270,55.279,412,130,4160,90,1.0,-1,"Marina district at Mina Rashid","B"],
-["towers","Emaar Towers",25.2655,55.319,168,0,0,null,0.5,1,"Deira, completed","B"],
-["creek","Dubai Creek Harbour",25.205,55.345,12765,1656,7358,95,1.3,1,"Creek waterfront, joint venture","B"],
-["hills","Dubai Hills Estate",25.102,55.258,11450,1156,9040,96,2.3,1,"Golf and park community","M"],
-["marina","Dubai Marina",25.080,55.140,5298,0,666,99,1.2,-1,"Waterfront towers","B"],
-["beach","Emaar Beachfront",25.0985,55.139,3612,493,2261,99,0.7,-1,"Private beach island","B"],
-["emliving","Emirates Living",25.062,55.170,15245,277,0,null,2.2,1,"The Springs, The Meadows, The Lakes, The Greens and The Views","M"],
-["ar1","Arabian Ranches",25.050,55.265,4360,0,0,null,1.8,-1,"Villas around a golf course","V"],
-["ar2","Arabian Ranches II",25.034,55.283,1665,0,0,null,1.2,1,"Villas and townhouses","V"],
-["ar3","Arabian Ranches III",25.066,55.318,3067,509,1152,100,1.4,1,"Villas and townhouses","V"],
-["valley","The Valley",25.008,55.450,1948,576,6864,95,1.8,1,"Townhouses and villas on Al Ain Road","V"],
-["south","Emaar South",24.858,55.142,3456,49,5730,96,1.9,1,"Golf community near Al Maktoum Airport","M"],
-["expo","Expo Living",24.953,55.158,0,0,2388,null,0.9,-1,"Next to Expo City","B"],
-["oasis","The Oasis",24.972,55.262,0,0,2341,null,1.7,1,"Lagoon villas","V"],
-["polo","Grand Polo Club & Resort",24.950,55.232,0,0,3101,95,1.4,-1,"Polo and horse-riding villa community","V"],
-["heights","The Heights Country Club",24.990,55.285,0,0,1263,75,1.3,1,"Wellness villa and townhouse community","V"],
-["marjan","Address Al Marjan Island",25.672,55.738,0,0,1184,100,0.9,1,"Ras Al Khaimah, about 75 km north-east of Dubai","B"]
-].map(a=>({id:a[0],name:a[1],lat:a[2],lon:a[3],del:a[4],ytd:a[5],uc:a[6],sold:a[7],r:a[8],side:a[9],kick:a[10],kind:a[11],rows:ROWS[a[0]]||[],av:0,g:{del:0,uc:0,av:0}}));
+["downtown","Downtown Dubai",25.196,55.275,21746,0,1.3,1,"City centre around Burj Khalifa","B"],
+["bbay","Business Bay",25.184,55.264,0,0,0.9,-1,"Avarra by Palace","B"],
+["zabeel","Zabeel",25.2255,55.2935,0,0,0.8,1,"Address Residences Zabeel","B"],
+["rashid","Rashid Yachts & Marina",25.270,55.279,412,130,1.0,-1,"Marina district at Mina Rashid","B"],
+["towers","Emaar Towers",25.2655,55.319,168,0,0.5,1,"Deira, completed","B"],
+["creek","Dubai Creek Harbour",25.205,55.345,12765,1656,1.3,1,"Creek waterfront, joint venture","B"],
+["hills","Dubai Hills Estate",25.102,55.258,11450,1156,2.3,1,"Golf and park community","M"],
+["marina","Dubai Marina",25.080,55.140,5298,0,1.2,-1,"Waterfront towers","B"],
+["beach","Emaar Beachfront",25.0985,55.139,3612,493,0.7,-1,"Private beach island","B"],
+["emliving","Emirates Living",25.062,55.170,15245,277,2.2,1,"The Springs, The Meadows, The Lakes, The Greens and The Views","M"],
+["ar1","Arabian Ranches",25.050,55.265,4360,0,1.8,-1,"Villas around a golf course","V"],
+["ar2","Arabian Ranches II",25.034,55.283,1665,0,1.2,1,"Villas and townhouses","V"],
+["ar3","Arabian Ranches III",25.066,55.318,3067,509,1.4,1,"Villas and townhouses","V"],
+["valley","The Valley",25.008,55.450,1948,576,1.8,1,"Townhouses and villas on Al Ain Road","V"],
+["south","Emaar South",24.858,55.142,3456,49,1.9,1,"Golf community near Al Maktoum Airport","M"],
+["expo","Expo Living",24.953,55.158,0,0,0.9,-1,"Next to Expo City","B"],
+["oasis","The Oasis",24.972,55.262,0,0,1.7,1,"Lagoon villas","V"],
+["polo","Grand Polo Club & Resort",24.950,55.232,0,0,1.4,-1,"Polo and horse-riding villa community","V"],
+["heights","The Heights Country Club",24.990,55.285,0,0,1.3,1,"Wellness villa and townhouse community","V"],
+["marjan","Address Al Marjan Island",25.672,55.738,0,0,0.9,1,"Ras Al Khaimah, about 75 km north-east of Dubai","B"]
+].map(a=>({id:a[0],name:a[1],lat:a[2],lon:a[3],del:a[4],ytd:a[5],r:a[6],side:a[7],kick:a[8],kind:a[9],rows:ROWS[a[0]]||[],av:0,g:{del:0,av:0}}));
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));
 
 /* ---------- real map: Web Mercator, 1 unit is about 1 km at Dubai ---------- */
@@ -274,7 +274,7 @@ const KIND={V:'Villas',B:'Apartments',M:'Mixed'},KLONG={V:'Villa community',B:'A
 /* ---------- state ---------- */
 const cv=document.getElementById('map'),ctx=cv.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const st={layers:{del:true,uc:true,av:true},type:'All',bed:0,kind:'All',only:null,show:{s:false,h:false,metro:false,bk:false,dxb:false,dwc:false,dm:false},sel:null,hover:null,tab:'del',tour:false};
+const st={layers:{del:true,av:true},type:'All',bed:0,kind:'All',only:null,show:{s:false,h:false,metro:false,bk:false,dxb:false,dwc:false,dm:false},sel:null,hover:null,tab:'del',tour:false};
 const cam={x:0,y:0,zoom:8,rot:0,tilt:.8},home={};let W=0,H=0,DPR=1,vcx=0,vcy=0,fly=null,T0=performance.now();
 let P={};
 const hex=h=>{h=h.trim();if(h.length===4)h='#'+[1,2,3].map(i=>h[i]+h[i]).join('');return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
@@ -286,7 +286,7 @@ const fmt=n=>n.toLocaleString('en-US');
 const aed=n=>'AED '+(n>=1e7?(n/1e6).toFixed(1):(n/1e6).toFixed(2)).replace(/\.?0+$/,'')+'M';
 
 function applyFilter(){C.forEach(c=>{c.f=c.rows.filter(r=>(st.type==='All'||r[1]===st.type[0])&&(!st.bed||r[2]===st.bed));c.av=c.f.reduce((s,r)=>s+r[3],0)})}
-const MAX={del:Math.max(...C.map(c=>c.del)),uc:Math.max(...C.map(c=>c.uc)),av:1};
+const MAX={del:Math.max(...C.map(c=>c.del)),av:1};
 applyFilter();MAX.av=Math.max(...C.map(c=>c.av));
 
 /* ---------- camera ---------- */
@@ -310,7 +310,7 @@ function prism(cx,cy,s,h,col,glow){const cs=[[cx-s,cy-s],[cx+s,cy-s],[cx+s,cy+s]
   if(glow){ctx.shadowColor=rgba(col,.9);ctx.shadowBlur=14}
   ctx.fillStyle=top;ctx.beginPath();cs.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]-h):ctx.moveTo(p[0],p[1]-h));ctx.closePath();ctx.fill();ctx.shadowBlur=0}
 function star(x,y,r,a,col){ctx.fillStyle=rgba(col,a);ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill()}
-const KEYS=['del','uc','av'];let hits=[],PANELS=[];
+const KEYS=['del','av'];let hits=[],PANELS=[];
 function draw(now){
   const t=still?0:(now-T0)/1000;
   if(fly){const u=Math.min(1,(now-fly.t0)/fly.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;for(const k of['x','y','zoom','rot','tilt'])cam[k]=fly.a[k]+(fly.b[k]-fly.a[k])*e;if(u>=1)fly=null}
@@ -384,7 +384,7 @@ function draw(now){
   ctx.globalAlpha=1;
   // labels
   const rects=PANELS.slice(),fs=mob?11:13;{const pr=placePop();if(pr)rects.push(pr)}ctx.textBaseline='middle';
-  const pri=C.slice().sort((a,b)=>(b.id===st.sel)-(a.id===st.sel)||(b.del+b.uc)-(a.del+a.uc));
+  const pri=C.slice().sort((a,b)=>(b.id===st.sel)-(a.id===st.sel)||b.del-a.del);
   for(const c of pri){if(c.hide||c.dim||c.e<.7)continue;if(c.sx<-80||c.sx>W+80||c.sy<-40||c.sy>H+100)continue;const two=!mob||c.on,col=kc(c.kind);
     ctx.font=`700 ${fs}px Figtree,sans-serif`;const nw=ctx.measureText(c.name).width;ctx.font=`600 ${fs-1.5}px Figtree,sans-serif`;const l2=KLONG[c.kind]+(c.del?' \u00b7 '+fmt(c.del)+' delivered':''),tw=two?ctx.measureText(l2).width:0;
     const w=Math.max(nw,tw)+22,h=two?fs*2+13:fs+11;let best=null;
@@ -405,7 +405,7 @@ function draw(now){
 
 /* ---------- panels ---------- */
 const $=s=>document.querySelector(s),side=$('#sideIn');
-const LBL={del:'Delivered',uc:'Under construction',av:'Available for sale'},SHORT={del:'Delivered',uc:'Building',av:'Available'};
+const LBL={del:'Delivered',av:'Available for sale'},SHORT={del:'Delivered',av:'Available'};
 function countUp(el,to){if(still){el.textContent=fmt(to);return}const from=+(el.dataset.v||0),t0=performance.now();el.dataset.v=to;(function f(n){const u=Math.min(1,(n-t0)/900),e=1-Math.pow(1-u,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(u<1)requestAnimationFrame(f)})(t0)}
 function totals(){}
 function renderSide(){const c=st.sel&&byId[st.sel];if(!c){
