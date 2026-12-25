@@ -1,12 +1,13 @@
-# Emaar communities in Dubai
+# Dubai communities by developer
 
-Interactive map of Emaar communities on a real street map of Dubai. Each pin shows the community, its type (villas, apartments or mixed), the number of homes delivered, driving routes to four key destinations, and the nearest schools and hospitals.
+Interactive map of communities by Emaar, DAMAC, Sobha, Nakheel and Meraas on a real street map of Dubai, with a filter by developer. Each pin shows the community, its type (villas, apartments or mixed), the number of homes delivered, driving routes to four key destinations, and the nearest schools and hospitals.
 
-This is an independent broker view. It is not an Emaar publication.
+This is an independent broker view. It is not a publication of any developer shown.
 
 ## Sources and credits
 
-- Homes delivered: Emaar Development investor presentation, 30 September 2026.
+- Emaar homes delivered: Emaar Development investor presentation, 30 September 2026.
+- Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
 - Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:
   - Souk Al-Bahar, Dubai: Essam2K6, CC BY-SA 4.0
