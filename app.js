@@ -42,6 +42,9 @@ function figure(c){
 function saleBox(c){const[s,k,t]=SALE[c.id],d=DEV[c.dev];
   return`<div class="sbox ${s}"><p class="sale ${s}">${{y:'On sale from '+d,n:'Not on sale from '+d,u:'Sales status not confirmed'}[s]}</p>${t?`<p class="also">${t}</p>`:''}<p class="srcl">${k?`Source: ${srcLink(k)}. `:''}${s==='y'?'This can change quickly.':s==='n'?'Owners may still resell their homes.':''}</p></div>`}
 
+function handBox(c){const[l,t]=HAND[c.id];
+  return`<h3>Handover dates</h3>${l.length?`<ul class="hand">${l.map(([n,d,k])=>`<li><span>${n}<small>${{d:'Finished',n:'Handover started',e:'Expected'}[k]}</small></span><b class="num">${d}</b></li>`).join('')}</ul>`:'<p class="also">We found no public handover date.</p>'}${t?`<p class="also">${t}</p>`:''}${l.length?`<p class="srcl">Source: ${[...new Set(l.map(x=>x[3]))].map(srcLink).join('; ')}.${l.some(x=>x[2]==='e')?' Expected dates can change. The date in your sales contract is the one that counts. Q1 is January to March, and Q4 is October to December.':''}</p>`:''}`}
+
 /* ---------- list ---------- */
 const isDest=k=>k in DEST,inDev=c=>st.dev==='All'||c.dev===st.dev,hasR=c=>!!GEO.R[c.id],far=(c,s)=>hasR(c)?route(c.id,s).km:1e6;
 function rows(){const q=st.q.trim().toLowerCase(),s=st.sort;
@@ -71,6 +74,7 @@ function renderOne(){const c=byId[st.sel],p=PH[c.id],l=order(),i=l.indexOf(c);
   <div class="body"><p class="type" style="--c:var(--${c.kind}t)">${svg(c.kind)}${c.b?(c.grp?'Group of buildings':'Single building'):KLONG[c.kind]} by ${DEV[c.dev]}</p><h2 tabindex="-1">${c.name}</h2><p class="kick">${c.kick}</p>
   ${figure(c)}
   ${saleBox(c)}
+  ${handBox(c)}
   ${c.near?`<h3>${c.near[0]}</h3><p class="also">${c.near[1]}</p><p class="srcl">Source: ${srcLink(c.near[2])}</p>`:''}
   ${hasR(c)?`<h3>Drive times</h3><p class="tip">${GEO.R[c.id].bk[2]?'Switch on to see the route on the map.':'Estimates from the road distance.'}</p>
   <ul class="drive">${Object.keys(DEST).map(k=>{const r=route(c.id,k);return r.near?`<li><div><b>${DEST[k].n}</b><span>Inside or next to it</span></div></li>`:!r.p?`<li><div><b>${DEST[k].n}</b><span><b class="num">${r.min} min</b>, up to ${r.peak} in traffic. ${r.km.toFixed(r.km<10?1:0)} km by road</span></div></li>`:`<li><button data-rt="${k}" aria-pressed="${st.drive.has(k)}"><span><b>${DEST[k].n}</b><small>${r.km.toFixed(r.km<10?1:0)} km by road</small></span><span class="t"><b class="num">${r.min} min</b><small>up to ${r.peak} in traffic</small></span><i class="sw"></i></button></li>`}).join('')}</ul>`:''}

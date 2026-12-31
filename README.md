@@ -9,6 +9,7 @@ This is an independent broker view. It is not a publication of any developer sho
 - Emaar homes delivered: Emaar Development investor presentation, 30 September 2026.
 - Single buildings (Emaar only): Propsearch, linked on each building page.
 - Sales status (on sale, not on sale, not confirmed): developer websites, public market pages and broker information, December 2026, linked on each page. It changes quickly and is not an offer to sell.
+- Handover dates: developer websites and press releases, Land Department records as published by others, and public market pages, linked on each page. Expected dates can change.
 - Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
 - Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:

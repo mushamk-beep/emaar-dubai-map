@@ -58,6 +58,7 @@ h1{font-size:clamp(32px,3.2vw,46px);line-height:1.05;font-weight:600;letter-spac
 #devs button:hover{color:var(--ink)}#devs [aria-pressed=true]{color:var(--ink);border-color:var(--act)}
 .srcl{font-size:13px;color:var(--soft);margin-top:8px}
 .sale{font-weight:600}.sale::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;border:1.5px solid currentColor}.sale.y{color:var(--ok)!important}.sale.y::before{background:currentColor}.sale.u::before{border-style:dotted}
+.hand{list-style:none;margin:8px 0 0;padding:0}.hand li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.hand small{display:block;font-size:12.5px;color:var(--soft)}.hand b{text-align:right;max-width:52%}
 .sbox{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--fill)}.sbox .also{margin-top:4px}.sbox .srcl{margin-top:4px}
 #kinds{display:grid;grid-template-columns:auto auto auto auto;gap:6px;margin:12px 0 4px}
 #kinds button{height:44px;border-radius:12px;border:1px solid var(--line);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 5px;white-space:nowrap}
