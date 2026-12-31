@@ -1,6 +1,6 @@
 {
 /* ---------- where the files are, so that pictures load from every address ---------- */
-const ROOT=new URL('.',document.currentScript.src).href,VER=new URL(document.currentScript.src).searchParams.get('v');
+const ROOT=new URL('.',document.currentScript.src).href;
 
 /* ---------- map geometry: Web Mercator, 1 unit is about 1 km at Dubai ---------- */
 const KX=100.8,myd=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360))*180/Math.PI,MY0=myd(25.07),ll=(a,b)=>[(b-55.25)*KX,-(myd(a)-MY0)*KX];
@@ -221,19 +221,4 @@ document.querySelectorAll('#layers input').forEach(i=>i.checked=false);$('#q').v
 palette();resize();renderDevs();renderKinds();renderList();Object.assign(cam,home);
 openUrl('replace');if(!st.sel){fly=null;Object.assign(cam,home)}
 document.fonts?.ready.then(touch);requestAnimationFrame(draw);
-
-/* ---------- newer version ---------- */
-// version.txt is made by build.js. A visitor who has not touched the page gets the new version at once.
-// A visitor who is using the map keeps their place and gets a button instead.
-if(PATHS&&VER){
- let used=false,last=0;for(const e of['pointerdown','keydown','wheel'])addEventListener(e,()=>used=true,{capture:true,passive:true});
- const store=v=>{try{if(v)sessionStorage.setItem('tried',v);return sessionStorage.getItem('tried')||''}catch{return null}};
- const check=async()=>{if(document.hidden||Date.now()-last<6e4)return;last=Date.now();
-  try{const r=await fetch(ROOT+'version.txt',{cache:'no-store'}),v=r.ok?(await r.text()).trim():'';
-   if(!/^[0-9a-f]{10}$/.test(v)||v===VER){$('#fresh').hidden=true;return}
-   // one try in 5 minutes for each version, so that a slow server cannot cause a reload loop
-   const[t,at]=(store()||'').split(' ');if(t===v&&Date.now()-at<3e5)return;
-   if(!used&&store(v+' '+Date.now()))location.reload();else $('#fresh').hidden=false}catch{}};
- $('#fresh').onclick=()=>location.reload();
- check();document.addEventListener('visibilitychange',check);addEventListener('pageshow',check);setInterval(check,6e5)}
 }
