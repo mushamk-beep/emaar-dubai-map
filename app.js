@@ -71,6 +71,7 @@ function renderOne(){const c=byId[st.sel],p=PH[c.id],l=order(),i=l.indexOf(c);
   <div class="body"><p class="type" style="--c:var(--${c.kind}t)">${svg(c.kind)}${c.b?(c.grp?'Group of buildings':'Single building'):KLONG[c.kind]} by ${DEV[c.dev]}</p><h2 tabindex="-1">${c.name}</h2><p class="kick">${c.kick}</p>
   ${figure(c)}
   ${saleBox(c)}
+  ${c.near?`<h3>${c.near[0]}</h3><p class="also">${c.near[1]}</p><p class="srcl">Source: ${srcLink(c.near[2])}</p>`:''}
   ${hasR(c)?`<h3>Drive times</h3><p class="tip">${GEO.R[c.id].bk[2]?'Switch on to see the route on the map.':'Estimates from the road distance.'}</p>
   <ul class="drive">${Object.keys(DEST).map(k=>{const r=route(c.id,k);return r.near?`<li><div><b>${DEST[k].n}</b><span>Inside or next to it</span></div></li>`:!r.p?`<li><div><b>${DEST[k].n}</b><span><b class="num">${r.min} min</b>, up to ${r.peak} in traffic. ${r.km.toFixed(r.km<10?1:0)} km by road</span></div></li>`:`<li><button data-rt="${k}" aria-pressed="${st.drive.has(k)}"><span><b>${DEST[k].n}</b><small>${r.km.toFixed(r.km<10?1:0)} km by road</small></span><span class="t"><b class="num">${r.min} min</b><small>up to ${r.peak} in traffic</small></span><i class="sw"></i></button></li>`}).join('')}</ul>`:''}
   ${poiList(c,'s','Nearest schools')}${poiList(c,'h','Nearest hospitals and clinics')}
