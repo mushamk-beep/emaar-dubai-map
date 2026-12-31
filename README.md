@@ -26,4 +26,4 @@ This is an independent broker view. It is not a publication of any developer sho
 
 - `index.html` is the page, `app.css` its look, `data.js` the communities, sources and sales status, and `app.js` the map.
 - Each developer and project has its own address, such as `/nakheel` and `/nakheel/palm-jebel-ali`. Old `#` links still work.
-- Run `node build.js` after every change to `index.html` or `data.js`. It makes the developer folders, `404.html` and `sitemap.xml` again. Do not edit those by hand.
+- Run `node build.js` after every change to `index.html`, `data.js`, `app.js` or `app.css`. It makes the developer folders, `404.html`, `sitemap.xml` and `version.txt` again. Open pages read `version.txt` to find out if there is a newer version. Do not edit those by hand.
