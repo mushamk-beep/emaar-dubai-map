@@ -7,7 +7,7 @@ This is an independent broker view. It is not a publication of any developer sho
 ## Sources and credits
 
 - Emaar homes delivered: Emaar Development investor presentation, 30 September 2026.
-- Single buildings: Propsearch, The Skyscraper Center and developer websites, linked on each building page. DAMAC shows large communities only.
+- Single buildings (Emaar only): Propsearch, linked on each building page.
 - Sales status (on sale, not on sale, not confirmed): developer websites and public market pages, December 2026, linked on each page. It changes quickly and is not an offer to sell.
 - Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
 - Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
