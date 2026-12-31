@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobha SeaHaven, Dubai | Proptech Realty</title>
+<meta name="description" content="Sobha SeaHaven: Waterfront towers at Dubai Harbour. On sale from the developer. See the location, drive times, schools and hospitals.">
+<link rel="canonical" href="https://www.proptechrealty.com/sobha/sobha-seahaven/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../app.css">
+</head>
+<body>
+<div id="app">
+<main id="stage">
+  <canvas id="map" aria-label="Map of communities in Dubai by six developers. The list beside the map gives the same information."></canvas>
+  <div id="title"><h1>Dubai communities by developer</h1><p id="sum"></p></div>
+  <fieldset class="over" id="layers"><legend>Show on map</legend>
+    <label class="pill" for="o-metro"><input type="checkbox" id="o-metro" data-o="metro">Metro</label>
+    <label class="pill" for="o-s"><input type="checkbox" id="o-s" data-o="s">Schools</label>
+    <label class="pill" for="o-h"><input type="checkbox" id="o-h" data-o="h">Hospitals</label>
+  </fieldset>
+  <div class="over" id="tools">
+    <button class="pill" id="tour">Play tour</button>
+    <div class="stack">
+      <button id="zin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z"/></svg></button>
+      <button id="zout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 9h14v2H3z"/></svg></button>
+      <button id="home" aria-label="Show the whole map" title="Show the whole map"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3h5v2H5v3H3zm9 0h5v5h-2V5h-3zM3 12h2v3h3v2H3zm12 0h2v5h-5v-2h3z"/></svg></button>
+      <button id="theme" aria-label="Switch between day and night" title="Day or night"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 0 16zm0 0a8 8 0 0 1 0 16v-1.8a6.2 6.2 0 0 0 0-12.4z"/></svg></button>
+    </div>
+  </div>
+  <p id="attr">Independent broker view, not a publication of any developer shown. Map &copy; <a href="https://www.thunderforest.com" target="_blank" rel="noopener">Thunderforest</a>, data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+</main>
+<aside id="panel" aria-label="Communities">
+  <button id="grab" aria-label="Make the list bigger or smaller"></button>
+  <div id="scroll">
+    <div id="home-view">
+      <div class="brand">Proptech Realty</div>
+      <div class="head">
+        <div class="search"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M8.5 2a6.5 6.5 0 1 0 4 11.6l4 4 1.4-1.4-4-4A6.5 6.5 0 0 0 8.5 2zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg><input id="q" type="search" placeholder="Search communities and buildings" aria-label="Search communities and buildings" autocomplete="off"></div>
+        <div id="devs" role="group" aria-label="Developer"></div>
+        <div id="kinds" role="group" aria-label="Community type"></div>
+        <div class="sort"><label for="sale">Show</label><select id="sale"><option value="All">All, on sale or not</option><option value="y">On sale from the developer</option><option value="n">Not on sale from the developer</option></select></div>
+        <div class="sort"><label for="sort">Sort by</label><select id="sort">
+          <option value="del">Homes completed</option><option value="name">Name, A to Z</option>
+          <optgroup label="Shortest drive to"><option value="bk">Drive to Burj Khalifa</option><option value="dxb">Drive to Dubai Airport (DXB)</option><option value="dwc">Drive to Al Maktoum Airport (DWC)</option><option value="dm">Drive to Dubai Marina</option></optgroup></select></div>
+      </div>
+      <ol id="list"></ol><noscript><p>Sobha SeaHaven: Waterfront towers at Dubai Harbour. On sale from the developer. See the location, drive times, schools and hospitals.</p><ul><li><a href="../../sobha/">Sobha communities</a></li><li><a href="../../">All developers</a></li></ul></noscript>
+      <div class="src"><p>Independent broker view, not a publication of any developer shown.</p>
+        <details><summary>Sources and credits</summary>
+        <p>Emaar homes delivered: Emaar Development investor presentation, 30 September 2026. The Emaar total includes 277 homes in Umm Al Quwain.</p><p>Other developers: each figure has its source and date on the community page. Developers count in different ways and on different dates, so compare with care. Where we found no public figure, we say so.</p>
+        <p>Building completion years: Propsearch. A green dot on a community marker means that the developer is selling homes there now. Sales status comes from developer websites, public market pages and broker information in late 2026. It is not an offer to sell. Community and building markers and types are approximate. Drive times are estimates from the road distance, not live traffic. The Gold Line route is approximate.</p>
+        <p>Map &copy; Thunderforest, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours changed and some place names removed. Map data &copy; OpenStreetMap contributors, ODbL. Schools, hospitals and metro lines: OpenStreetMap. Routes: OSRM on OpenStreetMap data.</p>
+        <p>Photos: Wikimedia Commons, credited on each photo.</p></details></div>
+    </div>
+    <div id="one" hidden></div>
+  </div>
+</aside>
+</div>
+<button id="lb" hidden aria-label="Close photo"><img alt=""></button>
+<script src="../../data.js"></script>
+<script src="../../app.js"></script>
+</body>
+</html>
