@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-map="sat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,10 +28,11 @@
       <button id="zin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z"/></svg></button>
       <button id="zout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 9h14v2H3z"/></svg></button>
       <button id="home" aria-label="Show the whole map" title="Show the whole map"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3h5v2H5v3H3zm9 0h5v5h-2V5h-3zM3 12h2v3h3v2H3zm12 0h2v5h-5v-2h3z"/></svg></button>
+      <button id="style" aria-label="Switch between satellite and street map" title="Satellite or street map"><svg width="20" height="20" viewBox="0 0 20 20"><path d="m10 2 8.500 4.500L10 11 1.500 6.500zM3.600 9.200 10 12.600l6.400-3.400 2.100 1.100L10 14.800l-8.500-4.500zm0 3.700 6.400 3.400 6.400-3.400 2.100 1.100-8.500 4.500L1.500 14z"/></svg></button>
       <button id="theme" aria-label="Switch between day and night" title="Day or night"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 0 16zm0 0a8 8 0 0 1 0 16v-1.8a6.2 6.2 0 0 0 0-12.4z"/></svg></button>
     </div>
   </div>
-  <p id="attr">Independent broker view, not a publication of any developer shown. Map &copy; <a href="https://www.thunderforest.com" target="_blank" rel="noopener">Thunderforest</a>, data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+  <p id="attr">Independent broker view, not a publication of any developer shown. <span class="on-sat">Contains modified <a href="https://www.copernicus.eu/en/faq" target="_blank" rel="noopener">Copernicus Sentinel data</a> 2026.</span><span class="on-street">Map &copy; <a href="https://www.thunderforest.com" target="_blank" rel="noopener">Thunderforest</a>,</span> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
 </main>
 <aside id="panel" aria-label="Communities">
   <button id="grab" aria-label="Make the list bigger or smaller"></button>
@@ -52,7 +53,7 @@
         <details><summary>Sources and credits</summary>
         <p>Emaar homes delivered: Emaar Development investor presentation, 30 September 2026. The Emaar total includes 277 homes in Umm Al Quwain.</p><p>Other developers: each figure has its source and date on the community page. Developers count in different ways and on different dates, so compare with care. Where we found no public figure, we say so.</p>
         <p>Building completion years: Propsearch. A green dot on a community marker means that the developer is selling homes there now. Sales status comes from developer websites, public market pages and broker information in late 2026. It is not an offer to sell. Community and building markers and types are approximate. Drive times are estimates from the road distance, not live traffic. The Gold Line route is approximate.</p>
-        <p>Map &copy; Thunderforest, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours changed and some place names removed. Map data &copy; OpenStreetMap contributors, ODbL. Schools, hospitals and metro lines: OpenStreetMap. Routes: OSRM on OpenStreetMap data.</p>
+        <p>Satellite picture: contains modified Copernicus Sentinel data 2026, taken on 13 December 2026. Colours changed. One point on the picture is about 10 metres, so newer buildings may not show. Area outlines: OpenStreetMap, and the satellite picture for the two palm islands. A dashed circle means that the area is approximate.</p><p>Street map &copy; Thunderforest, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Colours changed and some place names removed. Map data &copy; OpenStreetMap contributors, ODbL. Schools, hospitals and metro lines: OpenStreetMap. Routes: OSRM on OpenStreetMap data.</p>
         <p>Photos: Wikimedia Commons, credited on each photo.</p></details></div>
     </div>
     <div id="one" hidden></div>

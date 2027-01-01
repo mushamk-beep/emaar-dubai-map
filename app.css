@@ -1,9 +1,9 @@
 :root{color-scheme:light;--bg:#fff;--ink:#12262e;--soft:#55676f;--line:#dfe5e6;--fill:#eff3f3;--sea:#0f697d;--land:#f6f7f5;--act:#0f697d;--ok:#1b7a3d;--onact:#fff;
-  --V:#d9481c;--B:#233a7a;--M:#f0ad1e;--Vt:#b83a13;--Bt:#233a7a;--Mt:#8a5c00;--halo:#f6f7f5;--s:#1f6fe0;--h:#c9283a;--font:"Onest","Segoe UI",system-ui,sans-serif}
+  --V:#d9481c;--B:#2b6bd0;--M:#f0ad1e;--Vt:#b83a13;--Bt:#2358ad;--Mt:#8a5c00;--halo:#f6f7f5;--s:#1f6fe0;--h:#c9283a;--font:"Onest","Segoe UI",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111a1f;--ink:#eef4f5;--soft:#a3b3ba;--line:#2a373e;--fill:#1d292f;--sea:#073542;--land:#182127;--act:#7ed3e4;--ok:#7ddc9a;--onact:#06242d;
-  --V:#ff7a4d;--B:#8ea8ff;--M:#ffc64a;--Vt:#ff9470;--Bt:#a5b9ff;--Mt:#ffc64a;--halo:#182127;--s:#6ea8ff;--h:#ff7683}}
+  --V:#ff7a4d;--B:#6ea3ff;--M:#ffc64a;--Vt:#ff9470;--Bt:#a5b9ff;--Mt:#ffc64a;--halo:#182127;--s:#6ea8ff;--h:#ff7683}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111a1f;--ink:#eef4f5;--soft:#a3b3ba;--line:#2a373e;--fill:#1d292f;--sea:#073542;--land:#182127;--act:#7ed3e4;--ok:#7ddc9a;--onact:#06242d;
-  --V:#ff7a4d;--B:#8ea8ff;--M:#ffc64a;--Vt:#ff9470;--Bt:#a5b9ff;--Mt:#ffc64a;--halo:#182127;--s:#6ea8ff;--h:#ff7683}
+  --V:#ff7a4d;--B:#6ea3ff;--M:#ffc64a;--Vt:#ff9470;--Bt:#a5b9ff;--Mt:#ffc64a;--halo:#182127;--s:#6ea8ff;--h:#ff7683}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -129,3 +129,9 @@ h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:28px 0 0}
 }
 @media (max-width:374px){#kinds svg{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* satellite map: dark sea behind the white title */
+:root[data-map="sat"]{--sea:#071e2b}
+:root[data-map="sat"] .on-street,:root[data-map="street"] .on-sat{display:none}
+:root[data-map="sat"] #title{text-shadow:0 1px 10px rgba(2,12,18,.7)}
+:root[data-map="sat"] #title::before{background:radial-gradient(closest-side,rgba(7,30,43,.8) 30%,transparent)}
+@media (max-width:820px){#layers{bottom:calc(var(--sheet) + 54px)}}

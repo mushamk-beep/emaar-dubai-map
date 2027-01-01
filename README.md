@@ -1,6 +1,6 @@
 # Dubai communities by developer
 
-Interactive map of communities by Emaar, DAMAC, Sobha, Nakheel, Meraas and Aldar on a real street map of Dubai, with a filter by developer. Each pin shows the community, its type (villas, apartments or mixed), the number of homes delivered, driving routes to four key destinations, and the nearest schools and hospitals.
+Interactive map of communities by Emaar, DAMAC, Sobha, Nakheel, Meraas and Aldar on a satellite map of Dubai, with a street map one click away, with a filter by developer. Each pin shows the community, its type (villas, apartments or mixed), the number of homes delivered, driving routes to four key destinations, and the nearest schools and hospitals.
 
 This is an independent broker view. It is not a publication of any developer shown.
 
@@ -11,7 +11,9 @@ This is an independent broker view. It is not a publication of any developer sho
 - Sales status (on sale, not on sale, not confirmed): developer websites, public market pages and broker information, December 2026, linked on each page. It changes quickly and is not an offer to sell.
 - Handover dates: developer websites and press releases, Land Department records as published by others, and public market pages, linked on each page. Expected dates can change.
 - Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
-- Map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
+- Satellite picture: contains modified Copernicus Sentinel data 2026 (Sentinel-2, 13 December 2026), colours changed. The Copernicus licence is free and allows business use with this credit.
+- Area outlines: OpenStreetMap contributors (ODbL). Palm Jebel Ali and the east crescent of Palm Jumeirah are traced from the satellite picture. A dashed circle is an approximate area.
+- Street map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:
   - Souk Al-Bahar, Dubai: Essam2K6, CC BY-SA 4.0
   - Dubai Creek Harbour Sign, Dubai: Essam2K6, CC BY-SA 4.0
