@@ -82,7 +82,8 @@ function renderOne(){const c=byId[st.sel],p=PH[c.id],l=order(),i=l.indexOf(c);
   ${figure(c)}
   ${saleBox(c)}
   ${handBox(c)}
-  ${c.near?`<h3>${c.near[0]}</h3><p class="also">${c.near[1]}</p><p class="srcl">Source: ${srcLink(c.near[2])}</p>`:''}
+  ${c.clip?`<h3>See the area</h3><video class="clip" controls muted playsinline preload="none" poster="${ROOT}v_${c.id}.webp" src="${ROOT}v_${c.id}.mp4" aria-label="Map video of the area around ${c.name}, with captions and no sound"></video><p class="srcl">${c.clip}</p>`:''}
+  ${(c.near?typeof c.near[0]==="string"?[c.near]:c.near:[]).map(([h,t,k])=>`${h?`<h3>${h}</h3>`:''}<p class="also">${t}</p><p class="srcl">Source: ${srcLink(k)}</p>`).join('')}
   ${hasR(c)?`<h3>Drive times</h3><p class="tip">${GEO.R[c.id].bk[2]?'Switch on to see the route on the map.':'Estimates from the road distance.'}${RNOTE[c.id]?' '+RNOTE[c.id]:''}</p>
   <ul class="drive">${Object.keys(DEST).map(k=>{const r=route(c.id,k);return r.near?`<li><div><b>${DEST[k].n}</b><span>Inside or next to it</span></div></li>`:!r.p?`<li><div><b>${DEST[k].n}</b><span><b class="num">${r.min} min</b>, up to ${r.peak} in traffic. ${r.km.toFixed(r.km<10?1:0)} km by road</span></div></li>`:`<li><button data-rt="${k}" aria-pressed="${st.drive.has(k)}"><span><b>${DEST[k].n}</b><small>${r.km.toFixed(r.km<10?1:0)} km by road</small></span><span class="t"><b class="num">${r.min} min</b><small>up to ${r.peak} in traffic</small></span><i class="sw"></i></button></li>`}).join('')}</ul>`:''}
   ${poiList(c,'s','Nearest schools')}${poiList(c,'h','Nearest hospitals and clinics')}

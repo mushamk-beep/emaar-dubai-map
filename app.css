@@ -94,6 +94,7 @@ h2{font-size:32px;line-height:1.08;font-weight:600;letter-spacing:-.025em;margin
 .kick{color:var(--soft);margin-top:6px}
 .fig{display:flex;align-items:flex-end;gap:12px;margin-top:20px}
 .fig b{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.035em}.fig span{font-size:15px;line-height:1.25;padding-bottom:3px}
+.clip{display:block;width:100%;max-width:340px;aspect-ratio:576/866;margin-top:10px;border-radius:12px;background:#00100f}
 .also{margin-top:8px;font-size:14px;color:var(--soft)}
 h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:28px 0 0}
 .tip{font-size:13.5px;color:var(--soft);margin:2px 0 6px}

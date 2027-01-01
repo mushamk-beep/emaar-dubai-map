@@ -12,6 +12,7 @@ This is an independent broker view. It is not a publication of any developer sho
 - Handover dates: developer websites and press releases, Land Department records as published by others, and public market pages, linked on each page. Expected dates can change.
 - Other developers: each figure has its source and date on the community page. Where no public figure was found, the page says so.
 - Satellite picture: contains modified Copernicus Sentinel data 2026 (Sentinel-2, 13 December 2026), colours changed. The Copernicus licence is free and allows business use with this credit.
+- The Grounds video (`v_grounds.mp4`, no sound): supplied by Musham Khan. Contains modified Copernicus Sentinel data 2026. Map data: OpenStreetMap contributors. The outline and home layout in it are illustrative.
 - Area outlines: OpenStreetMap contributors (ODbL). Palm Jebel Ali and the east crescent of Palm Jumeirah are traced from the satellite picture. A dashed circle is an approximate area.
 - Street map data: (c) OpenStreetMap contributors (ODbL). Map pictures: (c) Thunderforest, CC BY-SA 4.0, with colours changed and some place names removed.
 - Photos from Wikimedia Commons:
